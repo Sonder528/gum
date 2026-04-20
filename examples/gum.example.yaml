@@ -1,0 +1,91 @@
+# Gum Configuration File Example
+# Save this as .gum.yaml, gum.yaml, or ~/.config/gum/config.yaml
+#
+# Configuration Priority (highest to lowest):
+# 1. Command-line flags (e.g., --height 20)
+# 2. Environment variables (e.g., GUM_CHOOSE_HEIGHT=20)
+# 3. Configuration file values
+# 4. Default values
+#
+# Usage:
+#   gum choose "Apple" "Banana" "Cherry"
+#   gum input --placeholder "What's your name?"
+#   gum confirm "Continue?"
+#   gum table < data.csv
+
+choose:
+  height: 10
+  cursor: "> "
+  header: "Choose an option:"
+  show-help: true
+  limit: 1
+  ordered: false
+  cursor-style:
+    foreground: "212"
+  header-style:
+    foreground: "99"
+  selected-item-style:
+    foreground: "212"
+  padding: "0 0"
+
+input:
+  placeholder: "Type something..."
+  prompt: "> "
+  show-help: true
+  width: 0
+  char-limit: 400
+  password: false
+  header: ""
+  cursor-mode: "blink"
+  prompt-style:
+    foreground: "212"
+  placeholder-style:
+    foreground: "240"
+  cursor-style:
+    foreground: "212"
+  header-style:
+    foreground: "240"
+  padding: "0 0"
+
+confirm:
+  prompt: "Are you sure?"
+  default: true
+  affirmative: "Yes"
+  negative: "No"
+  show-output: false
+  show-help: true
+  prompt-style:
+    foreground: "#7571F9"
+    bold: true
+    margin: "0 0 0 1"
+  selected-style:
+    background: "212"
+    foreground: "230"
+    padding: "0 3"
+    margin: "0 1"
+  unselected-style:
+    background: "235"
+    foreground: "254"
+    padding: "0 3"
+    margin: "0 1"
+  padding: "0 0"
+
+table:
+  separator: ","
+  border: "rounded"
+  show-help: true
+  hide-count: false
+  height: 0
+  print: false
+  lazy-quotes: false
+  fields-per-record: 0
+  return-column: 0
+  border-style:
+    foreground: ""
+  cell-style:
+    foreground: ""
+  header-style:
+    foreground: ""
+  selected-style:
+    foreground: "212"
+  padding: "0 0"
