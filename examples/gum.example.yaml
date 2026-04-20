@@ -1,27 +1,56 @@
 # Gum Configuration File Example
 # Save this as .gum.yaml, gum.yaml, or ~/.config/gum/config.yaml
 #
+# ============================================
 # Configuration Priority (highest to lowest):
+# ============================================
 # 1. Command-line flags (e.g., --height 20)
 # 2. Environment variables (e.g., GUM_CHOOSE_HEIGHT=20)
 # 3. Configuration file values
 # 4. Default values
 #
+# ============================================
 # Field Mapping Rules:
+# ============================================
 # - Go field 'Height' → config key 'height' (kebab-case)
 # - Go field 'ShowHelp' → config key 'show-help' (kebab-case)
 # - Embedded struct with prefix 'cursor.' → 'cursor.foreground' (dot notation)
 #
-# Important: Use dot notation for nested style fields to avoid conflicts
-# with top-level fields of the same name.
+# Important: Use dot notation for embedded style fields (e.g., cursor.foreground)
+# to avoid conflicts with top-level fields of the same name.
 #
-# Usage:
+# ============================================
+# Usage Examples:
+# ============================================
+#   # Use config file defaults
 #   gum choose "Apple" "Banana" "Cherry"
-#   gum input --placeholder "What's your name?"
-#   gum confirm "Continue?"
-#   gum table < data.csv
+#
+#   # Override config file with command-line flag
+#   gum choose --height 20 "Apple" "Banana" "Cherry"
+#
+#   # Use custom config file
+#   gum --config /path/to/config.yaml choose "Apple" "Banana"
+#
+#   # Use env var for custom config
+#   export GUM_CONFIG=/path/to/config.yaml
+#   gum choose "Apple" "Banana"
+#
+# ============================================
+# Environment Variables:
+# ============================================
+# Most config options have corresponding environment variables:
+#   GUM_CHOOSE_HEIGHT=15
+#   GUM_INPUT_PROMPT="? "
+#   GUM_CONFIRM_DEFAULT=true
+#   GUM_TABLE_BORDER="thick"
+#
+# Environment variables override config file values.
 
+# ============================================
+# CHOOSE COMMAND
+# ============================================
 choose:
+  # Basic options
   height: 10
   cursor: "> "
   header: "Choose an option:"
@@ -30,20 +59,28 @@ choose:
   ordered: false
   no-limit: false
   timeout: 0s
+
+  # Prefix options
   cursor-prefix: "• "
   selected-prefix: "✓ "
   unselected-prefix: "• "
+
+  # Selection options
+  selected: []
   select-if-one: false
+
+  # Delimiter options
   input-delimiter: "\n"
   output-delimiter: "\n"
   label-delimiter: ""
+
+  # Other options
   strip-ansi: true
   padding: "0 0"
 
+  # Style options (use dot notation)
   cursor.foreground: "212"
   cursor.background: ""
-  cursor.border: "none"
-  cursor.align: "left"
   cursor.bold: false
   cursor.faint: false
   cursor.italic: false
@@ -59,7 +96,11 @@ choose:
   item.foreground: ""
   item.background: ""
 
+# ============================================
+# INPUT COMMAND
+# ============================================
 input:
+  # Basic options
   placeholder: "Type something..."
   prompt: "> "
   show-help: true
@@ -71,23 +112,34 @@ input:
   strip-ansi: true
   padding: "0 0"
 
+  # Cursor options
   cursor.foreground: "212"
   cursor.background: ""
-  cursor.mode: "blink"
+  cursor.bold: false
+  cursor.mode: "blink"  # enum: blink, hide, static
 
+  # Prompt style
   prompt.foreground: "212"
   prompt.background: ""
   prompt.bold: false
+  prompt.italic: false
+  prompt.faint: false
 
+  # Placeholder style
   placeholder.foreground: "240"
   placeholder.background: ""
   placeholder.bold: false
 
+  # Header style
   header.foreground: "240"
   header.background: ""
   header.bold: false
 
+# ============================================
+# CONFIRM COMMAND
+# ============================================
 confirm:
+  # Basic options
   prompt: "Are you sure?"
   default: true
   affirmative: "Yes"
@@ -97,24 +149,35 @@ confirm:
   timeout: 0s
   padding: "0 0"
 
+  # Prompt style
   prompt.foreground: "#7571F9"
   prompt.background: ""
   prompt.bold: true
+  prompt.italic: false
+  prompt.faint: false
   prompt.margin: "0 0 0 1"
 
+  # Selected style
   selected.foreground: "230"
   selected.background: "212"
+  selected.bold: false
   selected.padding: "0 3"
   selected.margin: "0 1"
 
+  # Unselected style
   unselected.foreground: "254"
   unselected.background: "235"
+  unselected.bold: false
   unselected.padding: "0 3"
   unselected.margin: "0 1"
 
+# ============================================
+# TABLE COMMAND
+# ============================================
 table:
+  # Basic options
   separator: ","
-  border: "rounded"
+  border: "rounded"  # enum: rounded, thick, normal, hidden, double, none
   show-help: true
   hide-count: false
   height: 0
@@ -125,11 +188,17 @@ table:
   timeout: 0s
   padding: "0 0"
 
+  # Column options
+  columns: []
+  widths: []
+
+  # Style options
   border.foreground: ""
   border.background: ""
 
   cell.foreground: ""
   cell.background: ""
+  cell.bold: false
 
   header.foreground: ""
   header.background: ""

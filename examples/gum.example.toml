@@ -6,7 +6,17 @@
 # 2. Environment variables (e.g., GUM_CHOOSE_HEIGHT=20)
 # 3. Configuration file values
 # 4. Default values
+#
+# Field Mapping Rules:
+# - Go field 'Height' → config key 'height' (kebab-case)
+# - Go field 'ShowHelp' → config key 'show-help' (kebab-case)
+# - Embedded struct with prefix 'cursor.' → 'cursor.foreground' (quoted key)
+#
+# Note: In TOML, keys containing dots must be quoted.
 
+# ============================================
+# CHOOSE COMMAND
+# ============================================
 [choose]
 height = 10
 cursor = "> "
@@ -19,6 +29,7 @@ timeout = "0s"
 cursor-prefix = "• "
 selected-prefix = "✓ "
 unselected-prefix = "• "
+selected = []
 select-if-one = false
 input-delimiter = "\n"
 output-delimiter = "\n"
@@ -27,8 +38,6 @@ strip-ansi = true
 padding = "0 0"
 "cursor.foreground" = "212"
 "cursor.background" = ""
-"cursor.border" = "none"
-"cursor.align" = "left"
 "cursor.bold" = false
 "cursor.faint" = false
 "cursor.italic" = false
@@ -41,6 +50,9 @@ padding = "0 0"
 "item.foreground" = ""
 "item.background" = ""
 
+# ============================================
+# INPUT COMMAND
+# ============================================
 [input]
 placeholder = "Type something..."
 prompt = "> "
@@ -54,10 +66,13 @@ strip-ansi = true
 padding = "0 0"
 "cursor.foreground" = "212"
 "cursor.background" = ""
+"cursor.bold" = false
 "cursor.mode" = "blink"
 "prompt.foreground" = "212"
 "prompt.background" = ""
 "prompt.bold" = false
+"prompt.italic" = false
+"prompt.faint" = false
 "placeholder.foreground" = "240"
 "placeholder.background" = ""
 "placeholder.bold" = false
@@ -65,6 +80,9 @@ padding = "0 0"
 "header.background" = ""
 "header.bold" = false
 
+# ============================================
+# CONFIRM COMMAND
+# ============================================
 [confirm]
 prompt = "Are you sure?"
 default = true
@@ -77,16 +95,23 @@ padding = "0 0"
 "prompt.foreground" = "#7571F9"
 "prompt.background" = ""
 "prompt.bold" = true
+"prompt.italic" = false
+"prompt.faint" = false
 "prompt.margin" = "0 0 0 1"
 "selected.foreground" = "230"
 "selected.background" = "212"
+"selected.bold" = false
 "selected.padding" = "0 3"
 "selected.margin" = "0 1"
 "unselected.foreground" = "254"
 "unselected.background" = "235"
+"unselected.bold" = false
 "unselected.padding" = "0 3"
 "unselected.margin" = "0 1"
 
+# ============================================
+# TABLE COMMAND
+# ============================================
 [table]
 separator = ","
 border = "rounded"
@@ -99,10 +124,13 @@ fields-per-record = 0
 return-column = 0
 timeout = "0s"
 padding = "0 0"
+columns = []
+widths = []
 "border.foreground" = ""
 "border.background" = ""
 "cell.foreground" = ""
 "cell.background" = ""
+"cell.bold" = false
 "header.foreground" = ""
 "header.background" = ""
 "header.bold" = false
