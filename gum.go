@@ -27,7 +27,22 @@ type Gum struct {
 	Version kong.VersionFlag `short:"v" help:"Print the version number"`
 
 	// Config is an optional flag that can be used to specify a custom configuration file.
-	Config string `help:"Load configuration from a custom file" type:"path" env:"GUM_CONFIG"`
+	// Configuration files can also be loaded automatically from:
+	//   - .gum.yaml, .gum.yml, .gum.json, .gum.toml (current directory)
+	//   - gum.yaml, gum.yml, gum.json, gum.toml (current directory)
+	//   - ~/.config/gum/config.{yaml,yml,json,toml}
+	//   - ~/.gum.{yaml,yml,json,toml}
+	//
+	// Configuration Priority (highest to lowest):
+	//   1. Command-line flags (e.g., --height 20)
+	//   2. Environment variables (e.g., GUM_CHOOSE_HEIGHT=20)
+	//   3. Configuration file values
+	//   4. Default values
+	//
+	// Example:
+	//   gum --config ~/my-config.yaml choose "Apple" "Banana"
+	//   GUM_CONFIG=~/my-config.yaml gum choose "Apple" "Banana"
+	Config string `help:"Load configuration from a custom file (YAML/JSON/TOML). Supports automatic discovery from standard locations." type:"path" env:"GUM_CONFIG"`
 
 	// Completion generates Gum shell completion scripts.
 	Completion completion.Completion `cmd:"" hidden:"" help:"Request shell completion"`
