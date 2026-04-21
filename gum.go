@@ -26,6 +26,9 @@ type Gum struct {
 	// Version is a flag that can be used to display the version number.
 	Version kong.VersionFlag `short:"v" help:"Print the version number"`
 
+	// Config is an optional flag that can be used to specify a custom configuration file.
+	Config string `help:"Load configuration from a custom file" type:"path" env:"GUM_CONFIG"`
+
 	// Completion generates Gum shell completion scripts.
 	Completion completion.Completion `cmd:"" hidden:"" help:"Request shell completion"`
 

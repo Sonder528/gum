@@ -5,10 +5,13 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"path/filepath"
 	"runtime/debug"
+	"strings"
 
 	"github.com/alecthomas/kong"
 	tea "github.com/charmbracelet/bubbletea"
+	"github.com/charmbracelet/gum/internal/config"
 	"github.com/charmbracelet/gum/internal/exit"
 	"github.com/charmbracelet/lipgloss"
 	"github.com/muesli/termenv"
@@ -28,6 +31,57 @@ var (
 
 var bubbleGumPink = lipgloss.NewStyle().Foreground(lipgloss.Color("212"))
 
+func buildConfigOptions(files []config.ConfigFile) []kong.Option {
+	var options []kong.Option
+
+	grouped := config.GroupByFormat(files)
+
+	if yamlFiles, ok := grouped["yaml"]; ok && len(yamlFiles) > 0 {
+		options = append(options, kong.Configuration(kong.YAML, yamlFiles...))
+	}
+
+	if jsonFiles, ok := grouped["json"]; ok && len(jsonFiles) > 0 {
+		options = append(options, kong.Configuration(kong.JSON, jsonFiles...))
+	}
+
+	if tomlFiles, ok := grouped["toml"]; ok && len(tomlFiles) > 0 {
+		options = append(options, kong.Configuration(kong.TOML, tomlFiles...))
+	}
+
+	return options
+}
+
+func extractConfigFlagFromArgs(args []string) string {
+	for i, arg := range args {
+		if arg == "--config" || arg == "-config" {
+			if i+1 < len(args) {
+				return args[i+1]
+			}
+		}
+		if strings.HasPrefix(arg, "--config=") {
+			return strings.TrimPrefix(arg, "--config=")
+		}
+		if strings.HasPrefix(arg, "-config=") {
+			return strings.TrimPrefix(arg, "-config=")
+		}
+	}
+	return ""
+}
+
+func getConfigFileFormat(path string) string {
+	ext := strings.ToLower(filepath.Ext(path))
+	switch ext {
+	case ".yaml", ".yml":
+		return "yaml"
+	case ".json":
+		return "json"
+	case ".toml":
+		return "toml"
+	default:
+		return ""
+	}
+}
+
 func main() {
 	lipgloss.SetColorProfile(termenv.NewOutput(os.Stderr).Profile)
 
@@ -44,8 +98,30 @@ func main() {
 	}
 
 	gum := &Gum{}
-	ctx := kong.Parse(
-		gum,
+
+	configFiles := config.FindConfigFiles()
+
+	customConfigPath := extractConfigFlagFromArgs(os.Args)
+	if customConfigPath == "" {
+		customConfigPath = os.Getenv("GUM_CONFIG")
+	}
+
+	if customConfigPath != "" {
+		if absPath, err := filepath.Abs(customConfigPath); err == nil {
+			customConfigPath = absPath
+		}
+		format := getConfigFileFormat(customConfigPath)
+		if format != "" {
+			configFiles = append(configFiles, config.ConfigFile{
+				Path:   customConfigPath,
+				Format: format,
+			})
+		}
+	}
+
+	configOptions := buildConfigOptions(configFiles)
+
+	kongOptions := []kong.Option{
 		kong.Description(fmt.Sprintf("A tool for %s shell scripts.", bubbleGumPink.Render("glamorous"))),
 		kong.UsageOnError(),
 		kong.ConfigureHelp(kong.HelpOptions{
@@ -72,7 +148,11 @@ func main() {
 			"defaultItalic":           "false",
 			"defaultStrikethrough":    "false",
 		},
-	)
+	}
+
+	kongOptions = append(kongOptions, configOptions...)
+
+	ctx := kong.Parse(gum, kongOptions...)
 	if err := ctx.Run(); err != nil {
 		var ex exit.ErrExit
 		if errors.As(err, &ex) {
