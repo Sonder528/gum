@@ -7,6 +7,14 @@
 # 3. Configuration file values
 # 4. Default values
 #
+# Field Mapping Rules:
+# - Go field 'Height' → config key 'height' (kebab-case)
+# - Go field 'ShowHelp' → config key 'show-help' (kebab-case)
+# - Embedded struct with prefix 'cursor.' → 'cursor.foreground' (dot notation)
+#
+# Important: Use dot notation for nested style fields to avoid conflicts
+# with top-level fields of the same name.
+#
 # Usage:
 #   gum choose "Apple" "Banana" "Cherry"
 #   gum input --placeholder "What's your name?"
@@ -20,13 +28,36 @@ choose:
   show-help: true
   limit: 1
   ordered: false
-  cursor-style:
-    foreground: "212"
-  header-style:
-    foreground: "99"
-  selected-item-style:
-    foreground: "212"
+  no-limit: false
+  timeout: 0s
+  cursor-prefix: "• "
+  selected-prefix: "✓ "
+  unselected-prefix: "• "
+  select-if-one: false
+  input-delimiter: "\n"
+  output-delimiter: "\n"
+  label-delimiter: ""
+  strip-ansi: true
   padding: "0 0"
+
+  cursor.foreground: "212"
+  cursor.background: ""
+  cursor.border: "none"
+  cursor.align: "left"
+  cursor.bold: false
+  cursor.faint: false
+  cursor.italic: false
+
+  header.foreground: "99"
+  header.background: ""
+  header.bold: false
+
+  selected.foreground: "212"
+  selected.background: ""
+  selected.bold: false
+
+  item.foreground: ""
+  item.background: ""
 
 input:
   placeholder: "Type something..."
@@ -36,16 +67,25 @@ input:
   char-limit: 400
   password: false
   header: ""
-  cursor-mode: "blink"
-  prompt-style:
-    foreground: "212"
-  placeholder-style:
-    foreground: "240"
-  cursor-style:
-    foreground: "212"
-  header-style:
-    foreground: "240"
+  timeout: 0s
+  strip-ansi: true
   padding: "0 0"
+
+  cursor.foreground: "212"
+  cursor.background: ""
+  cursor.mode: "blink"
+
+  prompt.foreground: "212"
+  prompt.background: ""
+  prompt.bold: false
+
+  placeholder.foreground: "240"
+  placeholder.background: ""
+  placeholder.bold: false
+
+  header.foreground: "240"
+  header.background: ""
+  header.bold: false
 
 confirm:
   prompt: "Are you sure?"
@@ -54,21 +94,23 @@ confirm:
   negative: "No"
   show-output: false
   show-help: true
-  prompt-style:
-    foreground: "#7571F9"
-    bold: true
-    margin: "0 0 0 1"
-  selected-style:
-    background: "212"
-    foreground: "230"
-    padding: "0 3"
-    margin: "0 1"
-  unselected-style:
-    background: "235"
-    foreground: "254"
-    padding: "0 3"
-    margin: "0 1"
+  timeout: 0s
   padding: "0 0"
+
+  prompt.foreground: "#7571F9"
+  prompt.background: ""
+  prompt.bold: true
+  prompt.margin: "0 0 0 1"
+
+  selected.foreground: "230"
+  selected.background: "212"
+  selected.padding: "0 3"
+  selected.margin: "0 1"
+
+  unselected.foreground: "254"
+  unselected.background: "235"
+  unselected.padding: "0 3"
+  unselected.margin: "0 1"
 
 table:
   separator: ","
@@ -80,12 +122,19 @@ table:
   lazy-quotes: false
   fields-per-record: 0
   return-column: 0
-  border-style:
-    foreground: ""
-  cell-style:
-    foreground: ""
-  header-style:
-    foreground: ""
-  selected-style:
-    foreground: "212"
+  timeout: 0s
   padding: "0 0"
+
+  border.foreground: ""
+  border.background: ""
+
+  cell.foreground: ""
+  cell.background: ""
+
+  header.foreground: ""
+  header.background: ""
+  header.bold: false
+
+  selected.foreground: "212"
+  selected.background: ""
+  selected.bold: false

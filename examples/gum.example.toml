@@ -1,0 +1,111 @@
+# Gum Configuration File Example - TOML format
+# Save this as .gum.toml, gum.toml, or ~/.config/gum/config.toml
+#
+# Configuration Priority (highest to lowest):
+# 1. Command-line flags (e.g., --height 20)
+# 2. Environment variables (e.g., GUM_CHOOSE_HEIGHT=20)
+# 3. Configuration file values
+# 4. Default values
+
+[choose]
+height = 10
+cursor = "> "
+header = "Choose an option:"
+show-help = true
+limit = 1
+ordered = false
+no-limit = false
+timeout = "0s"
+cursor-prefix = "• "
+selected-prefix = "✓ "
+unselected-prefix = "• "
+select-if-one = false
+input-delimiter = "\n"
+output-delimiter = "\n"
+label-delimiter = ""
+strip-ansi = true
+padding = "0 0"
+"cursor.foreground" = "212"
+"cursor.background" = ""
+"cursor.border" = "none"
+"cursor.align" = "left"
+"cursor.bold" = false
+"cursor.faint" = false
+"cursor.italic" = false
+"header.foreground" = "99"
+"header.background" = ""
+"header.bold" = false
+"selected.foreground" = "212"
+"selected.background" = ""
+"selected.bold" = false
+"item.foreground" = ""
+"item.background" = ""
+
+[input]
+placeholder = "Type something..."
+prompt = "> "
+show-help = true
+width = 0
+char-limit = 400
+password = false
+header = ""
+timeout = "0s"
+strip-ansi = true
+padding = "0 0"
+"cursor.foreground" = "212"
+"cursor.background" = ""
+"cursor.mode" = "blink"
+"prompt.foreground" = "212"
+"prompt.background" = ""
+"prompt.bold" = false
+"placeholder.foreground" = "240"
+"placeholder.background" = ""
+"placeholder.bold" = false
+"header.foreground" = "240"
+"header.background" = ""
+"header.bold" = false
+
+[confirm]
+prompt = "Are you sure?"
+default = true
+affirmative = "Yes"
+negative = "No"
+show-output = false
+show-help = true
+timeout = "0s"
+padding = "0 0"
+"prompt.foreground" = "#7571F9"
+"prompt.background" = ""
+"prompt.bold" = true
+"prompt.margin" = "0 0 0 1"
+"selected.foreground" = "230"
+"selected.background" = "212"
+"selected.padding" = "0 3"
+"selected.margin" = "0 1"
+"unselected.foreground" = "254"
+"unselected.background" = "235"
+"unselected.padding" = "0 3"
+"unselected.margin" = "0 1"
+
+[table]
+separator = ","
+border = "rounded"
+show-help = true
+hide-count = false
+height = 0
+print = false
+lazy-quotes = false
+fields-per-record = 0
+return-column = 0
+timeout = "0s"
+padding = "0 0"
+"border.foreground" = ""
+"border.background" = ""
+"cell.foreground" = ""
+"cell.background" = ""
+"header.foreground" = ""
+"header.background" = ""
+"header.bold" = false
+"selected.foreground" = "212"
+"selected.background" = ""
+"selected.bold" = false
